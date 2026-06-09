@@ -1,0 +1,1281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vishnu Prasad — Senior Product Designer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080a0c;
+    --surface: #0d1014;
+    --surface2: #111519;
+    --border: #1e2428;
+    --border-bright: #2a3038;
+    --text: #e8eaed;
+    --muted: #5c6370;
+    --accent: #4a8cff;
+    --accent2: #8b5cf6;
+    --green: #22c55e;
+    --amber: #f59e0b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Grid Background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(74,140,255,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Typography */
+  .font-display { font-family: 'Syne', sans-serif; }
+  .font-mono { font-family: 'DM Mono', monospace; }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+
+  .left-panel {
+    width: 66%;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1px solid var(--border);
+    scroll-behavior: smooth;
+  }
+
+  .left-panel::-webkit-scrollbar { width: 4px; }
+  .left-panel::-webkit-scrollbar-track { background: transparent; }
+  .left-panel::-webkit-scrollbar-thumb { background: var(--border-bright); }
+
+  .right-panel {
+    width: 34%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+  }
+
+  /* Section dividers */
+  .section-border {
+    border-top: 1px solid var(--border);
+  }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .tag-accent {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(74,140,255,0.06);
+  }
+
+  .tag-purple {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(139,92,246,0.06);
+  }
+
+  /* Client items */
+  .client-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+
+  .client-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.15s ease;
+  }
+
+  .client-item:hover, .client-item.active {
+    background: rgba(74,140,255,0.04);
+  }
+
+  .client-item:hover::before, .client-item.active::before {
+    transform: scaleY(1);
+  }
+
+  .client-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    min-width: 32px;
+  }
+
+  /* Project items */
+  .project-item {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+
+  .project-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent2);
+    transform: scaleY(0);
+    transition: transform 0.15s ease;
+  }
+
+  .project-item:hover, .project-item.active {
+    background: rgba(139,92,246,0.04);
+  }
+
+  .project-item:hover::before, .project-item.active::before {
+    transform: scaleY(1);
+  }
+
+  /* Case study cards */
+  .case-card {
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    margin: 0 24px 16px 24px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+
+  .case-card:hover, .case-card.active {
+    border-color: var(--accent);
+    background: rgba(74,140,255,0.03);
+  }
+
+  .case-card .case-num {
+    position: absolute;
+    top: -1px;
+    right: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--bg);
+    padding: 0 6px;
+    top: -8px;
+  }
+
+  /* Copilot */
+  .copilot-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .copilot-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .context-box {
+    margin: 16px;
+    padding: 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border-bright);
+    border-left: 2px solid var(--accent);
+    transition: all 0.2s ease;
+    min-height: 100px;
+    flex-shrink: 0;
+  }
+
+  .context-box.updating {
+    border-left-color: var(--accent2);
+  }
+
+  .chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .chat-area::-webkit-scrollbar { width: 3px; }
+  .chat-area::-webkit-scrollbar-thumb { background: var(--border-bright); }
+
+  .msg {
+    max-width: 90%;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    animation: fadeUp 0.2s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg-user {
+    align-self: flex-end;
+    background: rgba(74,140,255,0.12);
+    border: 1px solid rgba(74,140,255,0.25);
+    color: var(--text);
+  }
+
+  .msg-ai {
+    align-self: flex-start;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .msg-ai .ai-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .chat-input-area {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .chat-input-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    border: 1px solid var(--border-bright);
+    background: var(--surface2);
+    padding: 8px 10px;
+    transition: border-color 0.15s;
+  }
+
+  .chat-input-wrap:focus-within {
+    border-color: var(--accent);
+  }
+
+  .chat-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    resize: none;
+    min-height: 20px;
+    max-height: 80px;
+  }
+
+  .chat-input::placeholder { color: var(--muted); }
+
+  .send-btn {
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    transition: opacity 0.15s;
+    align-self: flex-end;
+  }
+
+  .send-btn:hover { opacity: 0.85; }
+
+  /* Quick prompts */
+  .quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 16px 12px;
+    flex-shrink: 0;
+  }
+
+  .qp-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-bright);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.12s;
+  }
+  .qp-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Nav dots */
+  .nav-bar {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(8,10,12,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .nav-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.12s;
+  }
+
+  .nav-link:hover { color: var(--text); }
+
+  /* Stats grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    margin: 24px;
+  }
+
+  .stat-box {
+    padding: 20px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat-box:last-child { border-right: none; }
+
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #4a8cff, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section header */
+  .section-header {
+    padding: 24px 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* Hero glow */
+  .hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 200px;
+    background: radial-gradient(ellipse, rgba(74,140,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Hover states */
+  .client-item:hover .client-name,
+  .client-item.active .client-name {
+    color: var(--accent);
+  }
+
+  /* Typing indicator */
+  .typing-dots {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    padding: 4px 0;
+  }
+
+  .typing-dots span {
+    width: 4px;
+    height: 4px;
+    background: var(--muted);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); opacity: 0.4; }
+    50% { transform: translateY(-3px); opacity: 1; }
+  }
+
+  /* Fade in on load */
+  .fade-in {
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Active nav highlight */
+  .nav-link.active { color: var(--text); }
+</style>
+</head>
+<body class="fade-in">
+
+<div class="layout">
+
+  <!-- ─────────────── LEFT PANEL ─────────────── -->
+  <div class="left-panel" id="leftPanel">
+
+    <!-- NAV -->
+    <nav class="nav-bar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="width:6px; height:6px; background:var(--accent); box-shadow:0 0 8px var(--accent);"></div>
+        <span class="font-mono" style="font-size:11px; letter-spacing:0.12em; color:var(--muted);">VP / PORTFOLIO</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" onclick="scrollToId('about')">About</a>
+        <a class="nav-link" onclick="scrollToId('clients')">Clients</a>
+        <a class="nav-link" onclick="scrollToId('casestudies')">Case Studies</a>
+        <a class="nav-link" onclick="scrollToId('projects')">Projects</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section style="padding: 64px 24px 48px; position:relative; overflow:hidden;" id="hero">
+      <div class="hero-glow"></div>
+      <div class="tag tag-accent font-mono" style="margin-bottom:20px;">Available for work · 2025</div>
+      <h1 class="font-display" style="font-size:52px; font-weight:800; line-height:1.0; letter-spacing:-0.03em; margin-bottom:12px;">
+        Hello! I'm<br>
+        <span style="background: linear-gradient(135deg, #ffffff 0%, #8b9aaa 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Vishnu Prasad</span>
+      </h1>
+      <div style="margin-bottom:16px; display:flex; align-items:center; gap:10px;">
+        <span class="tag tag-purple">Senior Product Designer</span>
+        <span class="tag">4+ Years</span>
+      </div>
+      <p style="font-size:15px; color:#8b9aaa; max-width:480px; line-height:1.7; font-weight:300;">
+        Designing user experiences aligned with business goals and user needs — from zero-to-one products to enterprise systems.
+      </p>
+      <div style="margin-top:28px; display:flex; gap:12px;">
+        <button onclick="scrollToId('casestudies')" style="padding:10px 20px; background:var(--accent); border:none; color:white; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.08em; cursor:pointer; transition:opacity 0.15s;" onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1">VIEW WORK →</button>
+        <button onclick="setContext({type:'INTRO',name:'Vishnu Prasad',summary:'Senior Product Designer with 4+ years. 100+ projects, 50+ clients, multi-domain expertise.',highlights:['User Research','Design Systems','Product Strategy','Prototyping']})" style="padding:10px 20px; background:transparent; border:1px solid var(--border-bright); color:var(--muted); font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.08em; cursor:pointer; transition:all 0.15s;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border-bright)';this.style.color='var(--muted)'">ASK COPILOT ✦</button>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-border">
+      <div class="section-header">
+        <div class="section-title">About</div>
+      </div>
+      <div style="padding: 0 24px 32px;">
+        <p style="font-size:14px; color:#8b9aaa; line-height:1.8; max-width:520px; margin-bottom:20px; font-weight:300;">
+          I'm a Senior Product Designer crafting interfaces that sit at the intersection of business strategy, user psychology, and technical feasibility. I've worked across fintech, health tech, SaaS, and consumer apps — translating complex problems into elegant, functional design.
+        </p>
+        <p style="font-size:14px; color:#8b9aaa; line-height:1.8; max-width:520px; margin-bottom:28px; font-weight:300;">
+          My process is systematic: research-first, iterate fast, and always validate with real users. I believe great design is invisible — it just works.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val">4+</div>
+            <div style="font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.1em; margin-top:4px;">YRS EXP</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">100+</div>
+            <div style="font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.1em; margin-top:4px;">PROJECTS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">50+</div>
+            <div style="font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.1em; margin-top:4px;">CLIENTS</div>
+          </div>
+        </div>
+        <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="tag">Figma</span>
+          <span class="tag">Prototyping</span>
+          <span class="tag">User Research</span>
+          <span class="tag">Design Systems</span>
+          <span class="tag">Framer</span>
+          <span class="tag">Product Strategy</span>
+          <span class="tag">Usability Testing</span>
+          <span class="tag">Motion Design</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section id="clients" class="section-border">
+      <div class="section-header">
+        <div class="section-title">Clients</div>
+        <span class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.08em;">50 COMPANIES</span>
+      </div>
+      <div id="clientList"></div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section id="casestudies" class="section-border">
+      <div class="section-header">
+        <div class="section-title">Featured Case Studies</div>
+        <span class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.08em;">TOP 5</span>
+      </div>
+      <div style="padding: 0 0 32px;" id="caseStudyList"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section-border">
+      <div class="section-header">
+        <div class="section-title">All Projects</div>
+        <span class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.08em;">100+ PROJECTS</span>
+      </div>
+      <!-- Domain filter -->
+      <div style="padding: 0 24px 16px; display:flex; flex-wrap:wrap; gap:6px;" id="domainFilters"></div>
+      <div id="projectList"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="padding:32px 24px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+      <span class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.1em;">VISHNU PRASAD © 2025</span>
+      <div style="display:flex; gap:16px;">
+        <a href="#" class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.08em; text-decoration:none; transition:color 0.12s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">LINKEDIN</a>
+        <a href="#" class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.08em; text-decoration:none; transition:color 0.12s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">DRIBBBLE</a>
+        <a href="#" class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.08em; text-decoration:none; transition:color 0.12s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">EMAIL</a>
+      </div>
+    </footer>
+
+  </div><!-- /left-panel -->
+
+  <!-- ─────────────── RIGHT PANEL (COPILOT) ─────────────── -->
+  <div class="right-panel">
+
+    <!-- Copilot Header -->
+    <div class="copilot-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="copilot-dot"></div>
+        <span class="font-display" style="font-size:13px; font-weight:700; letter-spacing:0.02em;">VP Copilot</span>
+        <span class="tag tag-accent">LIVE</span>
+      </div>
+      <span class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.1em;">AI ASSISTANT</span>
+    </div>
+
+    <!-- Context Box -->
+    <div class="context-box" id="contextBox">
+      <div style="font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.1em; margin-bottom:8px; text-transform:uppercase;" id="ctxType">Context · Portfolio Overview</div>
+      <div style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:6px;" id="ctxName">Vishnu Prasad</div>
+      <div style="font-size:12px; color:#8b9aaa; line-height:1.55; margin-bottom:10px;" id="ctxSummary">Senior Product Designer · 4+ years · 100+ projects across Fintech, HealthTech, SaaS, and Consumer apps.</div>
+      <div style="display:flex; flex-wrap:wrap; gap:4px;" id="ctxHighlights">
+        <span class="tag">User Research</span>
+        <span class="tag">Design Systems</span>
+        <span class="tag">Product Strategy</span>
+      </div>
+    </div>
+
+    <!-- Quick Prompts -->
+    <div class="quick-prompts" id="quickPrompts">
+      <button class="qp-btn" onclick="sendQuick('Show fintech projects')">fintech</button>
+      <button class="qp-btn" onclick="sendQuick('What tools do you use?')">tools</button>
+      <button class="qp-btn" onclick="sendQuick('Which project had highest impact?')">top impact</button>
+      <button class="qp-btn" onclick="sendQuick('Tell me about AI-related work')">AI work</button>
+      <button class="qp-btn" onclick="sendQuick('Show healthcare projects')">healthcare</button>
+      <button class="qp-btn" onclick="sendQuick('What is your design process?')">process</button>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-area" id="chatArea">
+      <div class="msg msg-ai">
+        <div class="ai-label">VP COPILOT ✦</div>
+        Hey! I'm Vishnu's AI portfolio assistant. Hover over any client, project, or case study on the left and I'll give you full context — or just ask me anything.
+      </div>
+      <div class="msg msg-ai">
+        <div class="ai-label">VP COPILOT ✦</div>
+        Try asking: <span style="color:var(--accent); font-family:'DM Mono',monospace; font-size:11px;">"Show fintech projects"</span> or <span style="color:var(--accent); font-family:'DM Mono',monospace; font-size:11px;">"What tools does Vishnu use?"</span>
+      </div>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input-area">
+      <div class="chat-input-wrap">
+        <textarea
+          class="chat-input"
+          id="chatInput"
+          placeholder="Ask anything about Vishnu's work…"
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" onclick="sendMessage()">SEND</button>
+      </div>
+      <div class="font-mono" style="font-size:9px; color:var(--muted); margin-top:8px; letter-spacing:0.06em; text-align:center;">
+        ↑ context-aware · powered by mock intelligence
+      </div>
+    </div>
+
+  </div><!-- /right-panel -->
+
+</div><!-- /layout -->
+
+<!-- ─────────────── CASE STUDY MODAL ─────────────── -->
+<div id="caseModal" style="display:none; position:fixed; inset:0; z-index:100; background:rgba(8,10,12,0.95); backdrop-filter:blur(8px);">
+  <div style="width:60%; height:100vh; overflow-y:auto; padding:48px; background:var(--surface); border-right:1px solid var(--border);">
+    <button onclick="closeModal()" class="font-mono" style="font-size:10px; letter-spacing:0.1em; color:var(--muted); background:transparent; border:1px solid var(--border); padding:6px 14px; cursor:pointer; margin-bottom:32px; transition:all 0.12s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">← CLOSE</button>
+    <div id="modalContent"></div>
+  </div>
+  <div style="width:40%; height:100vh; padding:32px; display:flex; flex-direction:column; gap:16px;">
+    <div class="tag tag-accent font-mono" style="align-self:flex-start;">CASE STUDY DETAIL</div>
+    <div id="modalVisual1" style="flex:1; border:1px solid var(--border); background:linear-gradient(135deg, rgba(74,140,255,0.05) 0%, transparent 60%); display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center;">
+        <div style="font-size:32px; margin-bottom:8px; opacity:0.2;">⬜</div>
+        <div class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.1em;">WIREFRAME PLACEHOLDER</div>
+      </div>
+    </div>
+    <div id="modalVisual2" style="flex:1; border:1px solid var(--border); background:linear-gradient(135deg, rgba(139,92,246,0.05) 0%, transparent 60%); display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center;">
+        <div style="font-size:32px; margin-bottom:8px; opacity:0.2;">▦</div>
+        <div class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.1em;">PROTOTYPE PREVIEW</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// MOCK DATA
+// ═══════════════════════════════════════
+
+const clients = [
+  { name: 'ABC Bank', industry: 'Fintech', description: 'Redesigned internal dashboard improving ops efficiency by 35%' },
+  { name: 'HealthFirst', industry: 'HealthTech', description: 'Patient portal UX for 200K+ monthly users' },
+  { name: 'NovaSaaS', industry: 'SaaS', description: 'End-to-end product design for B2B analytics platform' },
+  { name: 'ShopEase', industry: 'E-commerce', description: 'Checkout flow redesign reducing cart abandonment by 22%' },
+  { name: 'EduPath', industry: 'EdTech', description: 'Learning management system for 50+ institutions' },
+  { name: 'PaySwift', industry: 'Fintech', description: 'Mobile payment UX for Southeast Asian markets' },
+  { name: 'MediTrack', industry: 'HealthTech', description: 'Doctor-patient scheduling and records platform' },
+  { name: 'CloudBase', industry: 'SaaS', description: 'Developer dashboard with real-time usage analytics' },
+  { name: 'FreshCart', industry: 'E-commerce', description: 'Grocery delivery app with smart suggestions' },
+  { name: 'LearnLoop', industry: 'EdTech', description: 'Adaptive learning platform for K-12 students' },
+  { name: 'TrustVault', industry: 'Fintech', description: 'Crypto wallet and portfolio management UI' },
+  { name: 'CareConnect', industry: 'HealthTech', description: 'Telemedicine platform connecting 10K+ doctors' },
+  { name: 'DataPulse', industry: 'SaaS', description: 'Real-time data monitoring and alerting dashboard' },
+  { name: 'UrbanThreads', industry: 'E-commerce', description: 'Fashion marketplace with AR try-on feature' },
+  { name: 'SkillForge', industry: 'EdTech', description: 'Professional upskilling platform for corporates' },
+  { name: 'LendFlow', industry: 'Fintech', description: 'P2P lending UX simplifying complex loan journeys' },
+  { name: 'VitalSigns', industry: 'HealthTech', description: 'Wearable health data visualization app' },
+  { name: 'BuildStack', industry: 'SaaS', description: 'No-code app builder with drag-and-drop interface' },
+  { name: 'ZapMart', industry: 'E-commerce', description: '10-minute delivery app with logistics tracking' },
+  { name: 'CodeCampus', industry: 'EdTech', description: 'Interactive coding environment for bootcamps' },
+  { name: 'MoneyMap', industry: 'Fintech', description: 'Personal finance tracker with AI insights' },
+  { name: 'SyncHealth', industry: 'HealthTech', description: 'Multi-provider health record aggregation platform' },
+  { name: 'FlowDesk', industry: 'SaaS', description: 'Customer support dashboard with AI triage' },
+  { name: 'NestNook', industry: 'E-commerce', description: 'Home decor marketplace with room visualizer' },
+  { name: 'ProLearn', industry: 'EdTech', description: 'Certification platform for engineering courses' },
+  { name: 'TradeLink', industry: 'Fintech', description: 'Stock trading mobile app with advanced charting' },
+  { name: 'MindBridge', industry: 'HealthTech', description: 'Mental health app with therapist matching' },
+  { name: 'OpsCore', industry: 'SaaS', description: 'Enterprise operations management suite' },
+  { name: 'GearZone', industry: 'E-commerce', description: 'Sports equipment B2C platform with 3D product view' },
+  { name: 'StudyBurst', industry: 'EdTech', description: 'Micro-learning app with gamification mechanics' },
+  { name: 'NexusPay', industry: 'Fintech', description: 'Cross-border payment network UX redesign' },
+  { name: 'ClinixAI', industry: 'HealthTech', description: 'AI-powered diagnostic support for radiologists' },
+  { name: 'TaskGrid', industry: 'SaaS', description: 'Project management tool with Kanban + Gantt views' },
+  { name: 'LuxeStore', industry: 'E-commerce', description: 'Premium fashion brand digital experience' },
+  { name: 'QuizCraft', industry: 'EdTech', description: 'Assessment platform for universities' },
+  { name: 'Klarna Alt', industry: 'Fintech', description: 'BNPL onboarding flow and in-store checkout UI' },
+  { name: 'WellBot', industry: 'HealthTech', description: 'AI wellness chatbot with daily check-in flows' },
+  { name: 'HubForce', industry: 'SaaS', description: 'CRM with visual pipeline and AI scoring' },
+  { name: 'PetPal', industry: 'E-commerce', description: 'Pet care subscription service UX' },
+  { name: 'TalentX', industry: 'EdTech', description: 'HR talent development and L&D platform' },
+  { name: 'BlockPay', industry: 'Fintech', description: 'Blockchain-based invoice and payment system' },
+  { name: 'NutriScan', industry: 'HealthTech', description: 'Food scanning and nutritional analysis app' },
+  { name: 'PipelineAI', industry: 'SaaS', description: 'ML pipeline management and monitoring UI' },
+  { name: 'RetailNow', industry: 'E-commerce', description: 'Omnichannel retail dashboard for store managers' },
+  { name: 'MathMate', industry: 'EdTech', description: 'Adaptive math tutoring for middle schoolers' },
+  { name: 'CoinEasy', industry: 'Fintech', description: 'Crypto exchange onboarding and KYC flow' },
+  { name: 'PharmaDash', industry: 'HealthTech', description: 'Pharmacy inventory and ordering system' },
+  { name: 'LegalFlow', industry: 'SaaS', description: 'Contract management with e-signature workflow' },
+  { name: 'HomeHero', industry: 'E-commerce', description: 'Home services marketplace with live tracking' },
+  { name: 'SparkEd', industry: 'EdTech', description: 'Game-based learning platform for primary school' },
+];
+
+const caseStudies = [
+  {
+    id: 'cs1',
+    title: 'Reimagining Internal Banking Operations',
+    client: 'ABC Bank',
+    domain: 'Fintech',
+    problem: 'Legacy dashboard causing 40+ min daily friction per employee across 2,000+ users.',
+    process: 'Contextual inquiry → Information architecture overhaul → 3 rounds of usability testing with 15 participants → Iterative Figma prototyping.',
+    solution: 'Modular dashboard with role-based views, smart shortcuts, and inline data entry — reducing clicks by 60%.',
+    outcome: '35% efficiency gain. NPS improved from 23 to 71. Rolled out to 2,200 users in Q3.',
+    impact: '35% efficiency gain',
+    tags: ['Dashboard', 'B2B', 'Enterprise UX', 'Figma'],
+    color: '#4a8cff'
+  },
+  {
+    id: 'cs2',
+    title: 'Patient Portal Redesign at Scale',
+    client: 'HealthFirst',
+    domain: 'HealthTech',
+    problem: '68% of patients could not complete appointment booking without support, causing call center overload.',
+    process: 'Journey mapping → Accessibility audit → Co-design workshops with 8 patients → WCAG 2.1 AA compliance review.',
+    solution: 'Simplified 3-step booking with smart calendar, proactive reminders, and plain-language medical info.',
+    outcome: 'Booking completion rate from 32% to 89%. Support calls reduced by 45%.',
+    impact: '89% completion rate',
+    tags: ['Healthcare', 'Accessibility', 'Mobile', 'Research-led'],
+    color: '#22c55e'
+  },
+  {
+    id: 'cs3',
+    title: 'B2B Analytics Platform from Zero',
+    client: 'NovaSaaS',
+    domain: 'SaaS',
+    problem: 'Founding team had a data product but no UI strategy. Needed 0-to-1 design system and product.',
+    process: 'Competitive analysis → Design principles → Component library (120+ components) → User interviews with 12 beta customers.',
+    solution: 'Full design system in Figma + polished product MVP with customizable dashboards and one-click report export.',
+    outcome: 'Product launched. Achieved $1.2M ARR in 6 months. Design system adopted by 4-engineer frontend team.',
+    impact: '$1.2M ARR in 6 months',
+    tags: ['0-to-1', 'Design System', 'SaaS', 'B2B'],
+    color: '#8b5cf6'
+  },
+  {
+    id: 'cs4',
+    title: 'Checkout Conversion Optimization',
+    client: 'ShopEase',
+    domain: 'E-commerce',
+    problem: '61% cart abandonment rate traced to a confusing 7-step checkout with surprise fees.',
+    process: 'Funnel analytics → Exit-intent session recordings → A/B testing 4 variants → 3-week sprint.',
+    solution: 'Single-page checkout with progress indicator, saved addresses, and upfront total cost display.',
+    outcome: 'Abandonment rate dropped from 61% to 39%. Revenue increased by $800K monthly.',
+    impact: '+$800K/mo revenue',
+    tags: ['E-commerce', 'Conversion', 'A/B Testing', 'CRO'],
+    color: '#f59e0b'
+  },
+  {
+    id: 'cs5',
+    title: 'AI Diagnostic Support Interface',
+    client: 'ClinixAI',
+    domain: 'HealthTech',
+    problem: 'Radiologists spending 3+ hours reviewing AI outputs that were difficult to interpret and trust.',
+    process: 'Shadowing 6 radiologists → Trust calibration research → Explainability design patterns → Expert validation sessions.',
+    solution: 'Side-by-side view with confidence levels, highlighted regions, and one-click second-opinion request.',
+    outcome: 'Review time reduced by 47%. Radiologist trust score improved from 3.1 to 4.6/5.',
+    impact: '47% faster reviews',
+    tags: ['AI/ML', 'HealthTech', 'Data Visualization', 'Trust Design'],
+    color: '#06b6d4'
+  }
+];
+
+const domains = ['Fintech', 'HealthTech', 'SaaS', 'E-commerce', 'EdTech', 'AI/ML', 'Consumer', 'Enterprise'];
+
+const tools = ['Figma', 'Framer', 'Maze', 'Hotjar', 'Miro', 'Notion', 'Zeplin', 'Lottie'];
+
+function randFrom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+const projects = Array.from({ length: 108 }, (_, i) => {
+  const domain = domains[i % domains.length];
+  const tool = tools[i % tools.length];
+  const impactNums = [12,18,24,30,35,40,45,22,27,33,50,15,28,42,19,38];
+  return {
+    id: `p${i + 1}`,
+    name: [
+      'Dashboard Redesign', 'Mobile App UX', 'Design System', 'Onboarding Flow', 'Landing Page',
+      'Data Visualization', 'User Research Study', 'Checkout Optimization', 'Admin Portal',
+      'AR Feature', 'Notification System', 'Empty States', 'Error Handling UX', 'Search & Filter',
+      'Profile System', 'Settings Architecture', 'Dark Mode', 'Accessibility Audit',
+      'Navigation Redesign', 'Wizard Flow'
+    ][i % 20] + ' v' + (Math.floor(i / 20) + 1),
+    domain,
+    tools: tool,
+    description: `${domain} project focused on improving user engagement and task completion rates.`,
+    outcome: `+${impactNums[i % impactNums.length]}% improvement in key metrics`,
+    client: clients[i % clients.length].name,
+    year: 2021 + (i % 4),
+  };
+});
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let currentContext = null;
+let activeDomain = 'All';
+let activeClientEl = null;
+let activeProjectEl = null;
+let activeCaseEl = null;
+
+// ═══════════════════════════════════════
+// CONTEXT SYSTEM
+// ═══════════════════════════════════════
+function setContext(ctx) {
+  currentContext = ctx;
+  const box = document.getElementById('contextBox');
+  box.classList.add('updating');
+
+  document.getElementById('ctxType').textContent = `Context · ${ctx.type}`;
+  document.getElementById('ctxName').textContent = ctx.name;
+  document.getElementById('ctxSummary').textContent = ctx.summary;
+
+  const hEl = document.getElementById('ctxHighlights');
+  hEl.innerHTML = '';
+  (ctx.highlights || []).forEach(h => {
+    const s = document.createElement('span');
+    s.className = 'tag';
+    s.textContent = h;
+    hEl.appendChild(s);
+  });
+
+  setTimeout(() => box.classList.remove('updating'), 600);
+}
+
+// ═══════════════════════════════════════
+// RENDER CLIENTS
+// ═══════════════════════════════════════
+function renderClients() {
+  const list = document.getElementById('clientList');
+  list.innerHTML = '';
+  clients.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'client-item';
+    el.innerHTML = `
+      <div class="client-num">${String(i+1).padStart(2,'0')}</div>
+      <div style="flex:1; min-width:0;">
+        <div class="client-name" style="font-size:13px; font-weight:500; color:var(--text); transition:color 0.12s;">${c.name}</div>
+        <div style="font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.description}</div>
+      </div>
+      <span class="tag" style="flex-shrink:0; font-size:9px;">${c.industry}</span>
+    `;
+    el.addEventListener('mouseenter', () => {
+      setContext({
+        type: 'CLIENT',
+        name: c.name,
+        summary: c.description,
+        highlights: [c.industry, 'Hover for details', 'Click for AI context']
+      });
+    });
+    el.addEventListener('click', () => {
+      if (activeClientEl) activeClientEl.classList.remove('active');
+      el.classList.add('active');
+      activeClientEl = el;
+      setContext({
+        type: 'CLIENT',
+        name: c.name,
+        summary: c.description,
+        highlights: [c.industry, 'Selected client']
+      });
+      addAIMessage(generateClientResponse(c));
+    });
+    list.appendChild(el);
+  });
+}
+
+// ═══════════════════════════════════════
+// RENDER CASE STUDIES
+// ═══════════════════════════════════════
+function renderCaseStudies() {
+  const list = document.getElementById('caseStudyList');
+  list.innerHTML = '';
+  caseStudies.forEach((cs, i) => {
+    const el = document.createElement('div');
+    el.className = 'case-card';
+    el.innerHTML = `
+      <div class="case-num font-mono">${String(i+1).padStart(2,'0')}</div>
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:10px;">
+        <div>
+          <div class="font-display" style="font-size:16px; font-weight:700; margin-bottom:4px; color:var(--text);">${cs.title}</div>
+          <div style="font-size:11px; color:var(--muted); font-family:'DM Mono',monospace;">${cs.client} · ${cs.domain}</div>
+        </div>
+        <span style="padding:4px 10px; border:1px solid ${cs.color}; color:${cs.color}; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.08em; white-space:nowrap; flex-shrink:0;">${cs.impact}</span>
+      </div>
+      <p style="font-size:12px; color:#8b9aaa; margin-bottom:10px; line-height:1.55;">⚡ ${cs.problem}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:12px;">
+        ${cs.tags.map(t => `<span class="tag" style="font-size:9px;">${t}</span>`).join('')}
+      </div>
+      <button onclick="openCaseStudy('${cs.id}')" style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.1em; color:var(--accent); background:transparent; border:1px solid rgba(74,140,255,0.3); padding:5px 12px; cursor:pointer; transition:all 0.12s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='rgba(74,140,255,0.3)'">READ FULL CASE STUDY →</button>
+    `;
+    el.addEventListener('mouseenter', () => {
+      setContext({
+        type: 'CASE STUDY',
+        name: cs.title,
+        summary: `${cs.client} · ${cs.problem}`,
+        highlights: [cs.impact, ...cs.tags.slice(0,2)]
+      });
+    });
+    el.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') return;
+      if (activeCaseEl) activeCaseEl.classList.remove('active');
+      el.classList.add('active');
+      activeCaseEl = el;
+      setContext({
+        type: 'CASE STUDY',
+        name: cs.title,
+        summary: cs.outcome,
+        highlights: [cs.impact, ...cs.tags]
+      });
+      addAIMessage(generateCaseResponse(cs));
+    });
+    list.appendChild(el);
+  });
+}
+
+// ═══════════════════════════════════════
+// RENDER PROJECTS
+// ═══════════════════════════════════════
+function renderDomainFilters() {
+  const container = document.getElementById('domainFilters');
+  container.innerHTML = '';
+  ['All', ...domains].forEach(d => {
+    const btn = document.createElement('button');
+    btn.className = 'qp-btn';
+    btn.textContent = d;
+    if (d === activeDomain) {
+      btn.style.borderColor = 'var(--accent)';
+      btn.style.color = 'var(--accent)';
+    }
+    btn.addEventListener('click', () => {
+      activeDomain = d;
+      renderDomainFilters();
+      renderProjects();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function renderProjects() {
+  const list = document.getElementById('projectList');
+  list.innerHTML = '';
+  const filtered = activeDomain === 'All' ? projects : projects.filter(p => p.domain === activeDomain);
+  filtered.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'project-item';
+    el.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:3px;">
+        <div style="font-size:13px; font-weight:500; color:var(--text);">${p.name}</div>
+        <div style="display:flex; gap:6px; flex-shrink:0; align-items:center;">
+          <span class="tag" style="font-size:9px;">${p.domain}</span>
+          <span class="font-mono" style="font-size:9px; color:var(--muted);">${p.year}</span>
+        </div>
+      </div>
+      <div style="font-size:11px; color:var(--muted);">${p.client} · ${p.outcome}</div>
+    `;
+    el.addEventListener('mouseenter', () => {
+      setContext({
+        type: 'PROJECT',
+        name: p.name,
+        summary: `${p.domain} · ${p.client} — ${p.description}`,
+        highlights: [p.domain, p.tools, p.outcome]
+      });
+    });
+    el.addEventListener('click', () => {
+      if (activeProjectEl) activeProjectEl.classList.remove('active');
+      el.classList.add('active');
+      activeProjectEl = el;
+      setContext({
+        type: 'PROJECT',
+        name: p.name,
+        summary: `${p.description} ${p.outcome}`,
+        highlights: [p.domain, p.tools, p.year.toString()]
+      });
+      addAIMessage(`**${p.name}** — This is a ${p.domain} project for ${p.client}. Tools: ${p.tools}. Result: ${p.outcome} in ${p.year}.`);
+    });
+    list.appendChild(el);
+  });
+}
+
+// ═══════════════════════════════════════
+// CASE STUDY MODAL
+// ═══════════════════════════════════════
+function openCaseStudy(id) {
+  const cs = caseStudies.find(c => c.id === id);
+  if (!cs) return;
+
+  setContext({
+    type: 'CASE STUDY',
+    name: cs.title,
+    summary: cs.outcome,
+    highlights: [cs.impact, ...cs.tags]
+  });
+  addAIMessage(generateCaseResponse(cs));
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="tag tag-accent font-mono" style="margin-bottom:24px;">${cs.domain} · ${cs.client}</div>
+    <h2 class="font-display" style="font-size:28px; font-weight:800; letter-spacing:-0.02em; margin-bottom:24px; line-height:1.1;">${cs.title}</h2>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border:1px solid var(--border); margin-bottom:32px;">
+      <div style="padding:16px; border-right:1px solid var(--border);">
+        <div class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.1em; margin-bottom:6px;">CLIENT</div>
+        <div style="font-size:13px; font-weight:500;">${cs.client}</div>
+      </div>
+      <div style="padding:16px; border-right:1px solid var(--border);">
+        <div class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.1em; margin-bottom:6px;">DOMAIN</div>
+        <div style="font-size:13px; font-weight:500;">${cs.domain}</div>
+      </div>
+      <div style="padding:16px;">
+        <div class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.1em; margin-bottom:6px;">IMPACT</div>
+        <div style="font-size:13px; font-weight:500; color:${cs.color};">${cs.impact}</div>
+      </div>
+    </div>
+
+    ${[
+      { label: 'THE PROBLEM', content: cs.problem },
+      { label: 'PROCESS', content: cs.process },
+      { label: 'SOLUTION', content: cs.solution },
+      { label: 'OUTCOME', content: cs.outcome }
+    ].map(s => `
+      <div style="margin-bottom:28px;">
+        <div class="font-mono" style="font-size:9px; color:var(--muted); letter-spacing:0.15em; margin-bottom:10px; display:flex; align-items:center; gap:10px;">
+          <span style="display:inline-block; width:16px; height:1px; background:${cs.color};"></span>
+          ${s.label}
+        </div>
+        <p style="font-size:14px; color:#8b9aaa; line-height:1.75;">${s.content}</p>
+      </div>
+    `).join('')}
+
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+      ${cs.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+    </div>
+  `;
+
+  document.getElementById('caseModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('caseModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// ═══════════════════════════════════════
+// AI RESPONSE ENGINE
+// ═══════════════════════════════════════
+function generateClientResponse(c) {
+  const responses = {
+    'Fintech': `**${c.name}** is a fintech client. ${c.description} Vishnu typically brings expertise in complex financial flows, regulatory-aware design, and data-dense interfaces to fintech projects.`,
+    'HealthTech': `**${c.name}** is a health tech client. ${c.description} Healthcare design requires deep empathy, accessibility compliance, and trust-building patterns — all core to Vishnu's approach here.`,
+    'SaaS': `**${c.name}** is a SaaS client. ${c.description} Vishnu focuses on power-user efficiency, onboarding optimization, and scalable design systems for SaaS products.`,
+    'E-commerce': `**${c.name}** is an e-commerce client. ${c.description} Conversion optimization, mobile-first design, and frictionless checkout are key focus areas.`,
+    'EdTech': `**${c.name}** is an edtech client. ${c.description} Vishnu brings expertise in engagement mechanics, learner motivation, and accessible content design to education products.`,
+  };
+  return responses[c.industry] || `**${c.name}** — ${c.description}`;
+}
+
+function generateCaseResponse(cs) {
+  return `**Case Study: ${cs.title}** — The core challenge was: "${cs.problem}" Vishnu's approach: ${cs.process.split('→')[0].trim()}. Result: ${cs.outcome} 🎯`;
+}
+
+const aiResponses = {
+  fintech: () => {
+    const ft = projects.filter(p => p.domain === 'Fintech').slice(0,4);
+    return `Found **${projects.filter(p=>p.domain==='Fintech').length} Fintech projects** in the portfolio. Top examples:\n${ft.map(p=>`• ${p.name} for ${p.client} (${p.outcome})`).join('\n')}\n\nHighlights include ABC Bank dashboard (+35% efficiency) and PaySwift mobile UX for Southeast Asia. Also 2 major fintech case studies.`;
+  },
+  health: () => `Vishnu has worked on **${projects.filter(p=>p.domain==='HealthTech').length} HealthTech projects** including patient portals, telemedicine platforms, wearable apps, and AI diagnostic interfaces. Featured case: HealthFirst patient portal (booking completion 32%→89%) and ClinixAI (47% faster radiologist reviews).`,
+  tools: () => `Vishnu's primary toolkit:\n• **Figma** — Design, prototyping, design systems\n• **Framer** — High-fidelity interactive prototypes\n• **Maze** — Unmoderated usability testing\n• **Hotjar** — Session recordings & heatmaps\n• **Miro** — Workshops & journey mapping\n• **Lottie** — Motion design integration\n\nTools are chosen based on project phase and stakeholder needs.`,
+  impact: () => {
+    const best = caseStudies[2];
+    return `The highest business impact project was **NovaSaaS Analytics Platform** — a 0-to-1 design system and product that helped achieve **$1.2M ARR in 6 months**. Runner-up: **ShopEase checkout redesign** that increased monthly revenue by $800K by reducing cart abandonment from 61%→39%.`;
+  },
+  ai: () => `Vishnu has worked on **AI-adjacent design** in several projects:\n• **ClinixAI** — AI diagnostic support UI for radiologists (trust calibration, explainability patterns)\n• **FlowDesk** — Customer support with AI triage\n• **MoneyMap** — Personal finance with AI insights\n• **WellBot** — AI wellness chatbot design\n\nKey expertise: designing for AI uncertainty, trust signals, explainability, and human-AI handoff moments.`,
+  process: () => `Vishnu's design process is research-first:\n1. **Discover** — Stakeholder interviews, user research, analytics audit\n2. **Define** — Journey maps, problem framing, success metrics\n3. **Ideate** — Sketching, Crazy 8s, design studio workshops\n4. **Design** — Figma wireframes → high-fidelity with design tokens\n5. **Test** — Usability testing via Maze/moderated sessions\n6. **Deliver** — Handoff docs, dev collaboration, post-launch review`,
+  saas: () => `**${projects.filter(p=>p.domain==='SaaS').length} SaaS projects** in portfolio. Key focus areas: design systems, onboarding flows, dashboard UX, and B2B product design. Notable: NovaSaaS (0-to-1 design system), DataPulse (real-time monitoring), TaskGrid (PM tool), HubForce (CRM pipeline).`,
+  ecommerce: () => `**${projects.filter(p=>p.domain==='E-commerce').length} E-commerce projects** covering checkout optimization, marketplace UX, AR features, and omnichannel design. Best outcome: ShopEase checkout (+$800K/mo revenue). Also worked on FreshCart, UrbanThreads AR try-on, and ZapMart logistics tracking.`,
+  default: (q) => {
+    if (currentContext && currentContext.type !== 'INTRO') {
+      return `In the context of **${currentContext.name}** (${currentContext.type}): ${currentContext.summary}\n\nCan you be more specific about what you'd like to know? Try asking about tools, process, impact, or a specific domain.`;
+    }
+    return `I can help you explore Vishnu's portfolio. Try asking:\n• "Show fintech projects"\n• "What tools does Vishnu use?"\n• "Tell me about AI work"\n• "What is the design process?"\n• "Which project had highest impact?"\n\nOr hover/click any item on the left for instant context!`;
+  }
+};
+
+function getAIResponse(query) {
+  const q = query.toLowerCase();
+  if (q.includes('fintech') || q.includes('bank') || q.includes('payment') || q.includes('crypto')) return aiResponses.fintech();
+  if (q.includes('health') || q.includes('medical') || q.includes('patient') || q.includes('doctor')) return aiResponses.health();
+  if (q.includes('tool') || q.includes('software') || q.includes('figma') || q.includes('use')) return aiResponses.tools();
+  if (q.includes('impact') || q.includes('highest') || q.includes('best') || q.includes('top')) return aiResponses.impact();
+  if (q.includes('ai') || q.includes('artificial') || q.includes('machine') || q.includes('ml')) return aiResponses.ai();
+  if (q.includes('process') || q.includes('method') || q.includes('approach') || q.includes('how')) return aiResponses.process();
+  if (q.includes('saas') || q.includes('b2b') || q.includes('enterprise') || q.includes('dashboard')) return aiResponses.saas();
+  if (q.includes('ecommerce') || q.includes('shop') || q.includes('commerce') || q.includes('retail')) return aiResponses.ecommerce();
+  if (q.includes('experience') || q.includes('year') || q.includes('background')) return `Vishnu has **4+ years** of product design experience across Fintech, HealthTech, SaaS, E-commerce, and EdTech. He has worked with **50+ clients** and shipped **100+ projects**, from 0-to-1 startups to enterprise-scale redesigns.`;
+  return aiResponses.default(query);
+}
+
+// ═══════════════════════════════════════
+// CHAT SYSTEM
+// ═══════════════════════════════════════
+function addUserMessage(text) {
+  const chat = document.getElementById('chatArea');
+  const el = document.createElement('div');
+  el.className = 'msg msg-user';
+  el.textContent = text;
+  chat.appendChild(el);
+  scrollChat();
+}
+
+function addAIMessage(text) {
+  const chat = document.getElementById('chatArea');
+
+  // Typing indicator
+  const typing = document.createElement('div');
+  typing.className = 'msg msg-ai';
+  typing.innerHTML = `<div class="ai-label">VP COPILOT ✦</div><div class="typing-dots"><span></span><span></span><span></span></div>`;
+  chat.appendChild(typing);
+  scrollChat();
+
+  setTimeout(() => {
+    typing.remove();
+    const el = document.createElement('div');
+    el.className = 'msg msg-ai';
+    // Format bold text
+    const formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--text)">$1</strong>')
+                          .replace(/\n/g, '<br>');
+    el.innerHTML = `<div class="ai-label">VP COPILOT ✦</div>${formatted}`;
+    chat.appendChild(el);
+    scrollChat();
+  }, 500 + Math.random() * 400);
+}
+
+function scrollChat() {
+  const chat = document.getElementById('chatArea');
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  autoResize(input);
+  addUserMessage(text);
+  addAIMessage(getAIResponse(text));
+}
+
+function sendQuick(text) {
+  addUserMessage(text);
+  addAIMessage(getAIResponse(text));
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 80) + 'px';
+}
+
+function scrollToId(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+renderClients();
+renderCaseStudies();
+renderDomainFilters();
+renderProjects();
+</script>
+</body>
+</html>
